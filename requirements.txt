@@ -1,0 +1,30 @@
+# Core
+setuptools>=65.0.0
+
+# Communication
+paho-mqtt>=1.6.1
+pyserial>=3.5
+requests>=2.28.0
+websockets>=10.0
+
+# Données
+ujson>=5.0.0
+msgpack>=1.0.0
+
+# Dashboard & Web
+flask>=2.3.0
+flask-socketio>=5.3.0
+eventlet>=0.33.3
+
+# Tests
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# Visualisation
+matplotlib>=3.7.0
+
+# Utilitaires
+rich>=13.0.0
+python-dotenv>=1.0.0
+pytz>=2023.0
+click>=8.1.0
