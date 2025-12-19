@@ -5,10 +5,10 @@ app = Flask(__name__)
 def hello():
     return '''
     <h1>Middleware IoT Dashboard</h1>
-    <p>✅ WiFi: Connecté</p>
-    <p>✅ LoRa: Prêt</p>
-    <p>✅ BLE: Appairé</p>
-    <p>📊 Économie énergie: 80%</p>
+    <p> WiFi: Connecté</p>
+    <p> LoRa: Prêt</p>
+    <p> BLE: Appairé</p>
+    <p> Économie énergie: 80%</p>
     '''
 
 if __name__ == '__main__':

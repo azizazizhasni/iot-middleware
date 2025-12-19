@@ -4,15 +4,13 @@ from datetime import datetime
 
 @dataclass
 class EnergyRecord:
-    """Enregistrement de consommation énergétique"""
     timestamp: str
     network: str
-    energy_mas: float  # milliampères-secondes
+    energy_mas: float  
     data_size: int
     message_type: str
 
 class EnergyManager:
-    """Gestionnaire de consommation énergétique"""
     
     def __init__(self):
         self.records: List[EnergyRecord] = []
@@ -20,7 +18,6 @@ class EnergyManager:
         
     def record_transmission(self, network: str, energy_mas: float, 
                           data_size: int, message_type: str = "data"):
-        """Enregistre une transmission"""
         record = EnergyRecord(
             timestamp=datetime.now().isoformat(),
             network=network,
@@ -36,38 +33,24 @@ class EnergyManager:
         print(f"         Total: {self.total_energy:.2f} mAs")
     
     def calculate_savings(self, baseline_network: str = "WiFi") -> Dict[str, float]:
-        """
-        Calcule les économies par rapport à l'utilisation d'un seul réseau
-        
-        Args:
-            baseline_network: Réseau de référence (généralement le plus gourmand)
-            
-        Returns:
-            Dictionnaire avec pourcentages d'économie
-        """
         if not self.records:
             return {}
         
-        # Consommation actuelle
         actual_energy = self.total_energy
         
-        # Consommation si on utilisait toujours le réseau de référence
         baseline_power = {
-            "WiFi": 100.0,  # mA
+            "WiFi": 100.0,  
             "LoRa": 10.0,
             "BLE": 20.0
         }
         
-        # Calcul temps total de transmission
         total_time_ms = sum(
             record.energy_mas / baseline_power.get(record.network, 100) * 1000
             for record in self.records
         )
         
-        # Énergie si tout était sur le réseau de référence
         baseline_energy = (baseline_power[baseline_network] * total_time_ms) / 1000
         
-        # Calcul économies
         savings = baseline_energy - actual_energy
         savings_percent = (savings / baseline_energy) * 100 if baseline_energy > 0 else 0
         
@@ -80,7 +63,6 @@ class EnergyManager:
         }
     
     def get_network_stats(self) -> Dict[str, Dict]:
-        """Retourne les statistiques par réseau"""
         stats = {}
         
         for record in self.records:
@@ -95,7 +77,6 @@ class EnergyManager:
             stats[record.network]["message_count"] += 1
             stats[record.network]["total_data"] += record.data_size
         
-        # Arrondir les valeurs
         for network in stats:
             stats[network]["total_energy"] = round(stats[network]["total_energy"], 2)
             stats[network]["avg_energy_per_message"] = round(
@@ -105,9 +86,8 @@ class EnergyManager:
         return stats
     
     def print_report(self):
-        """Affiche un rapport détaillé"""
         print("\n" + "="*50)
-        print("📊 RAPPORT DE CONSOMMATION ÉNERGÉTIQUE")
+        print(" RAPPORT DE CONSOMMATION ÉNERGÉTIQUE")
         print("="*50)
         
         savings = self.calculate_savings()

@@ -4,7 +4,6 @@ from typing import Dict, Any
 from .base import BaseAdapter, NetworkMetrics
 
 class BLEAdapter(BaseAdapter):
-    """Adapter pour Bluetooth Low Energy"""
     
     def __init__(self, device_name: str = "IoT_Device"):
         super().__init__("BLE")
@@ -13,28 +12,25 @@ class BLEAdapter(BaseAdapter):
     
     def _get_default_metrics(self) -> NetworkMetrics:
         return NetworkMetrics(
-            latency=100.0,         # 100ms
-            power_consumption=20.0,   # 20mA
-            bandwidth=1000.0,      # 1 Mbps
-            range=10.0,           # 10 mètres (courte portée)
-            reliability=0.90      # 90% fiable
+            latency=100.0,        
+            power_consumption=20.0,   
+            bandwidth=1000.0,     
+            range=10.0,           
+            reliability=0.90      
         )
     
     def pair(self) -> bool:
-        """Appairage BLE (spécifique à BLE)"""
         print(f"[BLE] Appairage avec {self.device_name}...")
         time.sleep(0.3)
         self.paired = True
         self.connected = True
-        print("[BLE] ✅ Appairé et connecté")
+        print("[BLE]  Appairé et connecté")
         return True
     
     def connect(self) -> bool:
-        # Pour BLE, on doit d'abord s'appairer
         return self.pair()
     
-    def disconnect(self) -> bool:  # ⚠️ AJOUTE CETTE MÉTHODE !
-        """Déconnecte BLE"""
+    def disconnect(self) -> bool:  
         print("[BLE] Déconnexion...")
         self.connected = False
         self.paired = False
@@ -49,14 +45,11 @@ class BLEAdapter(BaseAdapter):
                 "message": "Non appairé"
             }
         
-        # BLE : bon compromis vitesse/consommation
         base_latency = self.metrics.latency
         actual_latency = base_latency + random.uniform(-20, 20)
         energy_used = (self.metrics.power_consumption * actual_latency) / 1000
         
-        # Fiabilité moyenne
-        success = random.random() > 0.08  # 8% de perte
-        
+        success = random.random() > 0.08  
         time.sleep(actual_latency / 1000)
         
         print(f"[BLE] 📱 Envoi de {len(data)} bytes")

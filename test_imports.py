@@ -1,18 +1,17 @@
-# test_imports.py
 try:
     from middleware import IoTMiddleware
-    print("✅ middleware importé")
+    print(" middleware importé")
     
     from middleware.adapters import WiFiAdapter, LoRaAdapter, BLEAdapter
-    print("✅ adapters importés")
+    print(" adapters importés")
     
     import paho.mqtt.client as mqtt
-    print("✅ paho-mqtt importé")
+    print(" paho-mqtt importé")
     
     import flask
-    print("✅ flask importé")
+    print("flask importé")
     
-    print("\n🎉 TOUS LES IMPORTS FONCTIONNENT !")
+    print("\n TOUS LES IMPORTS FONCTIONNENT !")
     
 except ImportError as e:
-    print(f"❌ Erreur: {e}")
+    print(f" Erreur: {e}")
